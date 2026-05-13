@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прогнозування результатів - iEvents</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/predictions.css">
+    <link rel="stylesheet" href="css/page-spacing.css">
+    <script src="js/config.js"></script>
+    <link rel="icon" href="images/iEvents_logo.png" type="image/png">
+</head>
+
+<body>
+    <!-- Changed div to header tag for semantic HTML -->
+    <header id="header"></header>
+
+    <!-- Predictions Mode Selection Modal -->
+    <div class="pred-mode-overlay" id="predModeOverlay">
+        <div class="pred-mode-modal">
+            <div class="pred-mode-header">
+                <h2>Оберіть тип прогнозування</h2>
+                <p>Для яких учнів ви хочете переглянути прогнози?</p>
+            </div>
+            <div class="pred-mode-options">
+                <button class="pred-mode-btn" id="btnPlatformPred" onclick="selectPredMode('platform')">
+                    <div class="pred-mode-icon">&#127760;</div>
+                    <div class="pred-mode-info">
+                        <div class="pred-mode-title">Загальне прогнозування платформи</div>
+                        <div class="pred-mode-desc">Прогнози для всіх учнів на платформі iEvents</div>
+                    </div>
+                </button>
+                <button class="pred-mode-btn" id="btnInstitutionPred" onclick="selectPredMode('institution')">
+                    <div class="pred-mode-icon">&#127979;</div>
+                    <div class="pred-mode-info">
+                        <div class="pred-mode-title">Прогнози мого закладу</div>
+                        <div class="pred-mode-desc" id="institutionDesc">Прогнози для учнів вашого навчального закладу
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="predictionsPage" style="display: none;">
+        <div class="page-header">
+            <div class="header-content">
+                <h1 id="pageTitle">Прогнозування результатів учнів</h1>
+                <p class="subtitle" id="pageSubtitle">Система аналізує минулі конкурси та прогнозує майбутні результати
+                </p>
+                <div class="pred-mode-switcher" id="modeSwitcher">
+                    <button class="mode-switch-btn active" id="switchPlatform"
+                        onclick="switchPredMode('platform')">Платформа</button>
+                    <button class="mode-switch-btn" id="switchInstitution" onclick="switchPredMode('institution')">Мій
+                        заклад</button>
+                </div>
+            </div>
+            <button class="btn-back" onclick="window.location.href='statistics.html'">
+                &#8592; Назад до статистики
+            </button>
+        </div>
+
+        <div class="overview-section">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="totalStudents">-</div>
+                    <div class="stat-label">Всього учнів</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="activeStudents">-</div>
+                    <div class="stat-label">Активні учні</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="improvingStudents">-</div>
+                    <div class="stat-label">Покращують результати</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="needAttention">-</div>
+                    <div class="stat-label">Потребують уваги</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters-section">
+            <div class="filter-group">
+                <label for="gradeFilter">Клас:</label>
+                <select id="gradeFilter">
+                    <option value="all">Всі класи</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="trendFilter">Тренд:</label>
+                <select id="trendFilter">
+                    <option value="all">Всі тренди</option>
+                    <option value="improving">Покращення</option>
+                    <option value="stable">Стабільний</option>
+                    <option value="declining">Погіршення</option>
+                    <option value="new">Новачки</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="activityFilter">Активність:</label>
+                <select id="activityFilter">
+                    <option value="all">Всі рівні</option>
+                    <option value="high">Висока (5+ конкурсів)</option>
+                    <option value="medium">Середня (2-4 конкурси)</option>
+                    <option value="low">Низька (1 конкурс)</option>
+                    <option value="none">Без участі</option>
+                </select>
+            </div>
+            <button class="btn-refresh" onclick="refreshPredictions()">&#128260; Оновити</button>
+        </div>
+
+        <div class="predictions-section">
+            <h2>Прогнози для учнів</h2>
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Аналіз даних та створення прогнозів...</p>
+            </div>
+            <div class="predictions-grid" id="predictionsGrid"></div>
+            <div class="no-data" id="noData" style="display: none;">
+                <p>Немає даних для відображення</p>
+            </div>
+        </div>
+    </div>
+    <div id="footer"></div>
+
+    <script src="js/components.js"></script>
+    <script src="js/predictions.js"></script>
+</body>
+
+</html>

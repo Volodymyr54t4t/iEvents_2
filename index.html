@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Головна - iEvents</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="icon" href="images/iEvents_logo.png" type="image/png">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/page-spacing.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#317EFB">
+
+</head>
+
+<body>
+    <header id="header"></header>
+    <script src="js/components.js"></script>
+
+    <main>
+        <!-- STUDENT HOME PAGE -->
+        <section id="studentHome" style="display: none;">
+            <section class="hero-section hero-student">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            <span class="badge-icon">🎓</span>
+                            <span>Твоя персональна платформа</span>
+                        </div>
+                        <h1 class="hero-title">Розвивай свої навички через конкурси</h1>
+                        <p class="hero-description">
+                            Участь у конкурсах - це можливість показати свої здібності, здобути досвід та отримати
+                            визнання.
+                            Обирай конкурси за своїми інтересами та досягай нових висот разом з нами.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="competitions.html" class="btn btn-primary">Переглянути конкурси</a>
+                            <a href="profile.html" class="btn btn-secondary">Заповнити профіль</a>
+                        </div>
+                        <div id="studentStats" class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number" id="myParticipations">0</div>
+                                <div class="stat-label">Участей</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="myPrizes">0</div>
+                                <div class="stat-label">Призових місць</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="myScore">0</div>
+                                <div class="stat-label">Зароблених балів</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Мої активні конкурси</h2>
+                        <p class="section-description">Конкурси, у яких ти береш участь</p>
+                    </div>
+                    <div id="studentCompetitions" class="competitions-grid">
+                        <div class="loading">Завантаження...</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="how-it-works-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Як почати</h2>
+                        <p class="section-description">Три простих кроки до першої перемоги</p>
+                    </div>
+                    <div class="steps-grid">
+                        <div class="step-card">
+                            <div class="step-number">01</div>
+                            <h3 class="step-title">Знайди конкурс</h3>
+                            <p class="step-description">
+                                Переглядай доступні конкурси та обирай ті, що найбільше цікавлять тебе
+                            </p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">02</div>
+                            <h3 class="step-title">Зареєструйся</h3>
+                            <p class="step-description">
+                                Заповни форму реєстрації та додай свої матеріали на конкурс
+                            </p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">03</div>
+                            <h3 class="step-title">Очікуй результати</h3>
+                            <p class="step-description">
+                                Слідкуй за рейтингами та переглядай результати на панелі
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- TEACHER HOME PAGE -->
+        <section id="teacherHome" style="display: none;">
+            <section class="hero-section hero-teacher">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            <span class="badge-icon">👨‍🏫</span>
+                            <span>Панель керування вчителя</span>
+                        </div>
+                        <h1 class="hero-title">Організуй конкурси для своїх учнів</h1>
+                        <p class="hero-description">
+                            Керуй конкурсами, відстежуй результати та аналізуй прогрес своїх учнів за допомогою зручного
+                            інтерфейсу.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="competitionsT.html" class="btn btn-primary">Мої конкурси</a>
+                            <a href="profilesT.html" class="btn btn-secondary">Мій профіль</a>
+                        </div>
+                        <div id="teacherStats" class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number" id="myStudentsCount">0</div>
+                                <div class="stat-label">Учнів</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="myCompetitionsCount">0</div>
+                                <div class="stat-label">Конкурсів</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="activeParticipations">0</div>
+                                <div class="stat-label">Активних участей</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Управління</h2>
+                        <p class="section-description">Основні функції для роботи з конкурсами</p>
+                    </div>
+                    <div class="features-grid">
+                        <a href="competitionsT.html" class="feature-card card-link">
+                            <div class="feature-icon">🎯</div>
+                            <h3 class="feature-title">Мої конкурси</h3>
+                            <p class="feature-description">Створюй, редагуй та керуй своїми конкурсами</p>
+                        </a>
+                        <a href="students-list.html" class="feature-card card-link">
+                            <div class="feature-icon">👥</div>
+                            <h3 class="feature-title">Мої учні</h3>
+                            <p class="feature-description">Переглядай список учнів та їхні досягнення</p>
+                        </a>
+                        <a href="results.html" class="feature-card card-link">
+                            <div class="feature-icon">📊</div>
+                            <h3 class="feature-title">Результати</h3>
+                            <p class="feature-description">Керуй результатами та виставляй оцінки</p>
+                        </a>
+                        <a href="statistics.html" class="feature-card card-link">
+                            <div class="feature-icon">📈</div>
+                            <h3 class="feature-title">Статистика</h3>
+                            <p class="feature-description">Аналізуй прогрес учнів та статистику</p>
+                        </a>
+                        <a href="profilesT.html" class="feature-card card-link">
+                            <div class="feature-icon">👤</div>
+                            <h3 class="feature-title">Мій профіль</h3>
+                            <p class="feature-description">Оновлюй свою інформацію та налаштування</p>
+                        </a>
+                        <a href="profile.html" class="feature-card card-link">
+                            <div class="feature-icon">⚙️</div>
+                            <h3 class="feature-title">Налаштування</h3>
+                            <p class="feature-description">Керуй акаунтом та параметрами</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="how-it-works-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Топ учнів твоєї школи</h2>
+                        <p class="section-description">Найкращі учні за результатами конкурсів</p>
+                    </div>
+                    <div id="teacherTopStudents" class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Місце</th>
+                                    <th>ПІБ</th>
+                                    <th>Клас</th>
+                                    <th>Участей</th>
+                                    <th>Призовів</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacherTopStudentsBody">
+                                <tr>
+                                    <td colspan="5" style="text-align: center;">Завантаження...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- METHODIST HOME PAGE -->
+        <section id="methodistHome" style="display: none;">
+            <section class="hero-section hero-methodist">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            <span class="badge-icon">📋</span>
+                            <span>Адміністративна панель</span>
+                        </div>
+                        <h1 class="hero-title">Управління освітньою системою</h1>
+                        <p class="hero-description">
+                            Координуй конкурси, керуй вчителями та аналізуй результати на рівні району.
+                            Отримай доступ до комплексної статистики та детальних звітів.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="admin.html" class="btn btn-primary">Адмін панель</a>
+                            <a href="profilesT.html" class="btn btn-secondary">Мій профіль</a>
+                        </div>
+                        <div id="methodistStats" class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number" id="totalSchools">0</div>
+                                <div class="stat-label">Закладів</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="totalTeachers">0</div>
+                                <div class="stat-label">Вчителів</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="totalStudents">0</div>
+                                <div class="stat-label">Учнів</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Панель управління</h2>
+                        <p class="section-description">Основні функції для методистів</p>
+                    </div>
+                    <div class="features-grid">
+                        <a href="competitionsT.html" class="feature-card card-link">
+                            <div class="feature-icon">🎯</div>
+                            <h3 class="feature-title">Конкурси</h3>
+                            <p class="feature-description">Управління всіма конкурсами системи</p>
+                        </a>
+                        <a href="admin.html" class="feature-card card-link">
+                            <div class="feature-icon">⚙️</div>
+                            <h3 class="feature-title">Адміністрація</h3>
+                            <p class="feature-description">Повна адміністративна панель</p>
+                        </a>
+                        <a href="results.html" class="feature-card card-link">
+                            <div class="feature-icon">📊</div>
+                            <h3 class="feature-title">Результати</h3>
+                            <p class="feature-description">Переглядай результати всіх конкурсів</p>
+                        </a>
+                        <a href="statistics.html" class="feature-card card-link">
+                            <div class="feature-icon">📈</div>
+                            <h3 class="feature-title">Статистика</h3>
+                            <p class="feature-description">Детальна аналітика та звіти</p>
+                        </a>
+                        <a href="profilesT.html" class="feature-card card-link">
+                            <div class="feature-icon">👤</div>
+                            <h3 class="feature-title">Мій профіль</h3>
+                            <p class="feature-description">Оновлюй свою інформацію</p>
+                        </a>
+                        <a href="profile.html" class="feature-card card-link">
+                            <div class="feature-icon">📋</div>
+                            <h3 class="feature-title">Налаштування</h3>
+                            <p class="feature-description">Керуй налаштуваннями акаунту</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="how-it-works-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Статистика системи</h2>
+                        <p class="section-description">Загальні показники та метрики</p>
+                    </div>
+                    <div id="methodistStatistics" class="statistics-cards">
+                        <div class="stat-card">
+                            <div class="stat-label">Активних конкурсів</div>
+                            <div class="stat-value" id="activeCompetitions">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Завершених конкурсів</div>
+                            <div class="stat-value" id="completedCompetitions">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Всього участей</div>
+                            <div class="stat-value" id="totalParticipations">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Середній рейтинг</div>
+                            <div class="stat-value" id="averageRating">0</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- GUEST/UNAUTHORIZED HOME PAGE -->
+        <section id="guestHome">
+            <section class="hero-section">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            <span class="badge-icon">✨</span>
+                            <span>Платформа для управління конкурсами</span>
+                        </div>
+                        <h1 class="hero-title">Змагайся, виграй і розвивайся</h1>
+                        <p class="hero-description">
+                            iEvents - це простий і сучасний спосіб організувати конкурси,
+                            залучити учнів та керувати результатами. Для вчителів, методистів та учнів.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="auth.html" class="btn btn-primary">Розпочати</a>
+                            <a href="https://t.me/ievents_ukraine_bot" target="_blank" class="btn btn-telegram">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+                                    style="margin-right: 8px;">
+                                    <path
+                                        d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.141.121.099.155.232.171.326.016.094.036.308.02.475z" />
+                                </svg>
+                                Telegram @ievents_ukraine_bot
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section class="features-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Для всіх учасників</h2>
+                        <p class="section-description">iEvents адаптована під потреби кожного користувача</p>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🎓</div>
+                            <h3 class="feature-title">Для учнів</h3>
+                            <p class="feature-description">Знайди конкурси, приймай участь і отримуй визнання</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">👨‍🏫</div>
+                            <h3 class="feature-title">Для вчителів</h3>
+                            <p class="feature-description">Організуй конкурси та відстежуй прогрес учнів</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📋</div>
+                            <h3 class="feature-title">Для методистів</h3>
+                            <p class="feature-description">Керуй системою на рівні району</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔒</div>
+                            <h3 class="feature-title">Безпека даних</h3>
+                            <p class="feature-description">Твої дані захищені новітніми технологіями</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⚡</div>
+                            <h3 class="feature-title">Швидко та просто</h3>
+                            <p class="feature-description">Інтуїтивний інтерфейс для всіх</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📱</div>
+                            <h3 class="feature-title">Мобільна адаптація</h3>
+                            <p class="feature-description">Користуйся з будь-якого пристрою</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="how-it-works-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Як це працює</h2>
+                        <p class="section-description">Три простих кроки для початку</p>
+                    </div>
+                    <div class="steps-grid">
+                        <div class="step-card">
+                            <div class="step-number">01</div>
+                            <h3 class="step-title">Реєстрація</h3>
+                            <p class="step-description">
+                                Створи акаунт за кілька хвилин і вибери свою роль
+                            </p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">02</div>
+                            <h3 class="step-title">Налаштування профілю</h3>
+                            <p class="step-description">
+                                Заповни дані про себе та готуйся до участі
+                            </p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">03</div>
+                            <h3 class="step-title">Розпочни роботу</h3>
+                            <p class="step-description">
+                                Бери участь у конкурсах або керуй ними
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-section">
+                <div class="cta-content">
+                    <h2 class="cta-title">Готовий розпочати?</h2>
+                    <p class="cta-description">Приєднайся до тисяч учасників прямо зараз</p>
+                    <div class="cta-buttons">
+                        <a href="auth.html#register" class="btn btn-primary">Зареєструватися</a>
+                        <a href="https://t.me/ievents_ukraine_bot" target="_blank" class="btn btn-secondary">Дізнатися
+                            більше</a>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer id="footer"></footer>
+    <script src="js/index.js"></script>
+</body>
+
+</html>

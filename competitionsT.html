@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управління конкурсами - iEvents</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/page-spacing.css">
+    <link rel="icon" href="images/iEvents_logo.png" type="image/png">
+    <link rel="stylesheet" href="css/competitionsT.css">
+    <script src="js/config.js"></script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main class="main-container">
+        <div class="page-header">
+            <h1>Управління конкурсами</h1>
+            <p class="subtitle">Створюйте конкурси та додавайте учнів (Вчитель)</p>
+        </div>
+
+        <!-- Filters section with add button -->
+        <div class="filters-section">
+            <button class="btn-add-competition" onclick="openCreateCompetitionModal()">
+                Додати конкурс
+            </button>
+
+            <div class="filters-row">
+                <input type="text" id="searchCompetitions" class="filter-input" placeholder="Пошук конкурсів...">
+
+                <select id="filterSubject" class="filter-select">
+                    <option value="">Всі предмети</option>
+                </select>
+
+                <select id="filterLevel" class="filter-select">
+                    <option value="">Всі рівні</option>
+                </select>
+
+                <select id="filterStatus" class="filter-select">
+                    <option value="">Всі статуси</option>
+                    <option value="active">Активні</option>
+                    <option value="upcoming">Майбутні</option>
+                    <option value="inactive">Завершені</option>
+                </select>
+
+                <select id="filterOwnership" class="filter-select">
+                    <option value="all">Всі конкурси</option>
+                    <option value="my">Мої конкурси</option>
+                </select>
+
+                <select id="sortBy" class="filter-select">
+                    <option value="date_desc">Спочатку нові</option>
+                    <option value="date_asc">Спочатку старі</option>
+                    <option value="title_asc">За назвою (А-Я)</option>
+                    <option value="title_desc">За назвою (Я-А)</option>
+                    <option value="participants_desc">За кількістю учасників</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Competition tabs -->
+        <div class="competitions-tabs">
+            <button class="competitions-tab active" id="tab-all" onclick="switchCompetitionsTab('all')">
+                Всi конкурси
+            </button>
+            <button class="competitions-tab" id="tab-my" onclick="switchCompetitionsTab('my')">
+                Мої конкурси
+                <span class="tab-count" id="myCompetitionsCount">0</span>
+            </button>
+        </div>
+
+        <!-- All competitions card -->
+        <div class="card" id="allCompetitionsCard">
+            <h2>Всi конкурси</h2>
+            <p class="card-subtitle">Оберiть конкурси, на якi хочете пiдписатися, щоб додавати учнiв</p>
+            <div id="competitionsList" class="competitions-list">
+                <div class="loading">Завантаження...</div>
+            </div>
+        </div>
+
+        <!-- My competitions card -->
+        <div class="card" id="myCompetitionsCard" style="display: none;">
+            <h2>Мої конкурси</h2>
+            <p class="card-subtitle">Конкурси, на якi ви пiдписанi. Тут можна додавати учнiв.</p>
+            <div id="myCompetitionsList" class="competitions-list">
+                <div class="loading">Завантаження...</div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <!-- Modals with enhanced animations -->
+    <div id="createCompetitionModal" class="modal">
+        <div class="modal-content modal-extra-large">
+            <div class="modal-header">
+                <h2 id="modalTitle">Створити новий конкурс</h2>
+                <button class="modal-close" onclick="closeCreateCompetitionModal()">&times;</button>
+            </div>
+
+            <div class="modal-tabs">
+                <button class="tab-button active" onclick="switchTab('info')" id="tab-info">
+                    📋 Інформація про конкурс
+                </button>
+                <button class="tab-button" onclick="switchTab('form')" id="tab-form">
+                    📝 Форма для учня
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form id="createCompetitionForm" class="competition-form">
+                    <input type="hidden" id="editCompetitionId">
+
+                    <div id="tab-content-info" class="tab-content active">
+                        <h3 class="tab-section-title">Основна інформація</h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="title">Назва конкурсу *</label>
+                                <input type="text" id="title" name="title" required
+                                    placeholder="Наприклад: Олімпіада з математики">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject">Предмет *</label>
+                                <select id="subject" name="subject" required>
+                                    <option value="">Оберіть предмет</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="level">Рівень *</label>
+                                <select id="level" name="level" required>
+                                    <option value="">Оберіть рівень</option>
+                                    <option value="Шкільний">Шкільний</option>
+                                    <option value="Районний">Районний</option>
+                                    <option value="Міський">Міський</option>
+                                    <option value="Обласний">Обласний</option>
+                                    <option value="Всеукраїнський">Всеукраїнський</option>
+                                    <option value="Міжнародний">Міжнародний</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="organizer">Організатор</label>
+                                <input type="text" id="organizer" name="organizer"
+                                    placeholder="Хто організовує конкурс">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Опис конкурсу</label>
+                            <textarea id="description" name="description" rows="4"
+                                placeholder="Детальний опис конкурсу..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="startDate">Дата початку *</label>
+                                <input type="date" id="startDate" name="startDate" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="endDate">Дата закінчення *</label>
+                                <input type="date" id="endDate" name="endDate" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="registrationDeadline">Дедлайн реєстрації</label>
+                                <input type="date" id="registrationDeadline" name="registrationDeadline">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="location">Місце проведення</label>
+                                <input type="text" id="location" name="location" placeholder="Адреса або назва закладу">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="maxParticipants">Макс. кількість учасників</label>
+                                <input type="number" id="maxParticipants" name="maxParticipants" min="1"
+                                    placeholder="Необмежено">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="isOnline">Формат</label>
+                                <select id="isOnline" name="isOnline">
+                                    <option value="false">Офлайн</option>
+                                    <option value="true">Онлайн</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="requirements">Вимоги до учасників</label>
+                            <textarea id="requirements" name="requirements" rows="3"
+                                placeholder="Вікові обмеження, необхідні документи тощо..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prizes">Призи та нагороди</label>
+                            <textarea id="prizes" name="prizes" rows="3"
+                                placeholder="Опишіть призи для переможців..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactInfo">Контактна інформація</label>
+                                <input type="text" id="contactInfo" name="contactInfo"
+                                    placeholder="Email або телефон для зв'язку">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="websiteUrl">Веб-сайт конкурсу</label>
+                                <input type="url" id="websiteUrl" name="websiteUrl" placeholder="https://example.com">
+                            </div>
+                        </div>
+
+                        <!-- Added team checkbox toggle -->
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="isTeamCompetition" name="isTeamCompetition">
+                                <span class="checkbox-text">👥 Командна робота</span>
+                            </label>
+                            <small class="checkbox-hint">Якщо увімкнено, вчителі зможуть створювати команди для цього
+                                конкурсу</small>
+                        </div>
+
+                        <!-- Team name field shown only for team competitions -->
+                        <div class="form-group" id="teamNameField" style="display: none;">
+                            <label for="defaultTeamName">Назва команди за замовчуванням (необов'язково)</label>
+                            <input type="text" id="defaultTeamName" name="defaultTeamName"
+                                placeholder="Наприклад: Команда 1, Група А">
+                        </div>
+                    </div>
+
+                    <div id="tab-content-form" class="tab-content">
+                        <h3 class="tab-section-title">Форма для заповнення учнем</h3>
+                        <p class="tab-description">Створіть форму, яку повинні заповнити учні при реєстрації на конкурс.
+                            Стандартні поля додаються автоматично, але їх можна вимкнути.</p>
+
+                        <div class="standard-fields-section">
+                            <h4>Стандартні поля (можна вимкнути)</h4>
+                            <div class="standard-fields-list" id="standardFieldsList">
+                                <!-- Дані учасника -->
+                                <div class="standard-fields-group">
+                                    <div class="standard-fields-group-title">Дані учасника</div>
+                                    <div class="standard-field-item" data-field-key="student_name">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" checked data-standard-field="student_name">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>ПІБ учня</strong>
+                                            <small>Текстове поле, обов'язкове</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="student_email">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" checked data-standard-field="student_email">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Електронна пошта</strong>
+                                            <small>Email поле, обов'язкове</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="student_phone">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" checked data-standard-field="student_phone">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Номер телефону</strong>
+                                            <small>Телефон, обов'язкове</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="student_birthdate">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="student_birthdate">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Дата народження</strong>
+                                            <small>Дата</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="student_class">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="student_class">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Клас / курс</strong>
+                                            <small>Текстове поле</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="student_school">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="student_school">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Навчальний заклад</strong>
+                                            <small>Текстове поле</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="student_city">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="student_city">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Місто / область</strong>
+                                            <small>Текстове поле</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="student_country">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="student_country">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Країна</strong>
+                                            <small>Текстове поле</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Дані керівника -->
+                                <div class="standard-fields-group">
+                                    <div class="standard-fields-group-title">Дані керівника (ментора)</div>
+                                    <div class="standard-field-item" data-field-key="mentor_name">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="mentor_name">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>ПІБ керівника</strong>
+                                            <small>Текстове поле</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="mentor_email">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="mentor_email">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Email керівника</strong>
+                                            <small>Email поле</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="mentor_phone">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="mentor_phone">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Телефон керівника</strong>
+                                            <small>Телефон</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="mentor_position">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="mentor_position">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Посада / школа / університет</strong>
+                                            <small>Текстове поле</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Дані роботи -->
+                                <div class="standard-fields-group">
+                                    <div class="standard-fields-group-title">Дані роботи</div>
+                                    <div class="standard-field-item" data-field-key="work_title">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="work_title">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Назва роботи / проєкту</strong>
+                                            <small>Текстове поле</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="work_category">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="work_category">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Категорія / секція конкурсу</strong>
+                                            <small>Текстове поле</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="work_description">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="work_description">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Короткий опис (abstract)</strong>
+                                            <small>Багато тексту</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="work_keywords">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="work_keywords">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Ключові слова</strong>
+                                            <small>Текстове поле</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Файли -->
+                                <div class="standard-fields-group">
+                                    <div class="standard-fields-group-title">Файли</div>
+                                    <div class="standard-field-item" data-field-key="file_work">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="file_work">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Файл роботи (PDF / DOCX)</strong>
+                                            <small>Файл</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="file_presentation">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="file_presentation">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Презентація (PPTX / PDF)</strong>
+                                            <small>Файл</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="file_photo">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="file_photo">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Фото або постер</strong>
+                                            <small>Файл</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Інше -->
+                                <div class="standard-fields-group">
+                                    <div class="standard-fields-group-title">Інше</div>
+                                    <div class="standard-field-item" data-field-key="consent_data">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="consent_data">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Згода на обробку даних</strong>
+                                            <small>Так/Ні (checkbox)</small>
+                                        </div>
+                                    </div>
+                                    <div class="standard-field-item" data-field-key="consent_authorship">
+                                        <label class="standard-field-toggle">
+                                            <input type="checkbox" data-standard-field="consent_authorship">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <div class="field-info">
+                                            <strong>Підтвердження авторства</strong>
+                                            <small>Так/Ні (checkbox)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="dynamic-fields-header">
+                                <label>Додаткові поля форми</label>
+                                <button type="button" class="btn btn-sm btn-primary" onclick="openAddFieldModal()">
+                                    + Додати поле
+                                </button>
+                            </div>
+                            <div id="dynamicFieldsContainer" class="dynamic-fields-container">
+                            </div>
+                        </div>
+                    </div>
+
+
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCreateCompetitionModal()">Скасувати</button>
+                <button class="btn btn-primary" onclick="saveCompetition()">Зберегти конкурс</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addStudentsModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Додати учнів на конкурс</h2>
+                <button class="modal-close" onclick="closeAddStudentsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="studentsListContainer">
+                    <!-- Team creation section for team competitions -->
+                    <div id="teamCreationSection"
+                        style="display: none; margin-bottom: 24px; padding: 20px; background: #f0f4f8; border-radius: 12px; border-left: 4px solid #1a3a52;">
+                        <h3 style="margin: 0 0 12px 0; color: #1a3a52;">👥 Створити команду</h3>
+                        <div class="form-group">
+                            <label for="teamNameInput">Назва команди *</label>
+                            <div style="display: flex; gap: 8px;">
+                                <input type="text" id="teamNameInput" placeholder="Наприклад: Команда А, Група 1"
+                                    style="flex: 1;">
+                                <button class="btn btn-primary" onclick="createTeam()"
+                                    style="white-space: nowrap;">Створити</button>
+                            </div>
+                        </div>
+                        <div id="teamCreationStatus"></div>
+                        <div id="currentTeamDisplay"
+                            style="display: none; margin-top: 12px; padding: 12px; background: white; border-radius: 8px; border-left: 3px solid #2d5f3f;">
+                            <span style="color: #2d5f3f; font-weight: 600;">✅ Команда:</span>
+                            <span id="currentTeamName" style="margin-left: 8px;"></span>
+                        </div>
+                    </div>
+
+                    <div class="search-box" style="margin-bottom: 16px;">
+                        <input type="text" id="studentSearch" placeholder="Пошук учнів за ім'ям або класом...">
+                    </div>
+                    <div id="studentsList" class="students-list">
+                        <div class="loading">Завантаження учнів...</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddStudentsModal()">Скасувати</button>
+                <button class="btn btn-primary" onclick="addSelectedStudents()">Додати вибраних</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="viewDocumentsModal" class="modal">
+        <div class="modal-content modal-large modal-animated">
+            <div class="modal-header docs-modal-header">
+                <div class="docs-header-left">
+                    <h2>Файли учнiв</h2>
+                    <div class="docs-header-stats" id="docsHeaderStats"></div>
+                </div>
+                <button class="modal-close" onclick="closeViewDocumentsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Teacher upload section -->
+                <div class="docs-upload-section" id="docsUploadSection">
+                    <div class="docs-upload-toggle" onclick="toggleUploadSection()">
+                        <span class="docs-upload-toggle-icon" id="uploadToggleIcon">+</span>
+                        <span>Завантажити файл для учня</span>
+                    </div>
+                    <div class="docs-upload-form" id="docsUploadForm">
+                        <div class="docs-upload-row">
+                            <div class="docs-upload-field">
+                                <label for="teacherFileStudent">Учень *</label>
+                                <select id="teacherFileStudent" class="docs-upload-select">
+                                    <option value="">-- Оберiть учня --</option>
+                                </select>
+                            </div>
+                            <div class="docs-upload-field">
+                                <label for="teacherFileDescription">Опис файлу</label>
+                                <textarea id="teacherFileDescription" class="docs-upload-textarea" rows="2"
+                                    placeholder="Короткий опис файлу..."></textarea>
+                            </div>
+                        </div>
+                        <div class="docs-upload-drop-zone" id="docsDropZone">
+                            <input type="file" id="teacherFileInput" accept="*" class="docs-upload-hidden-input" />
+                            <div class="docs-drop-content">
+                                <div class="docs-drop-icon">&#128228;</div>
+                                <p class="docs-drop-text">Перетягнiть файл сюди або <span class="docs-drop-link">оберiть
+                                        файл</span></p>
+                                <p class="docs-drop-hint">Максимальний розмiр: 50 МБ</p>
+                            </div>
+                            <div class="docs-drop-file-info" id="docsDropFileInfo" style="display:none;">
+                                <span class="docs-drop-file-name" id="docsDropFileName"></span>
+                                <button class="docs-drop-file-remove" onclick="clearUploadFile(event)">&times;</button>
+                            </div>
+                        </div>
+                        <div id="teacherUploadProgress" class="docs-upload-progress" style="display:none;">
+                            <div class="docs-progress-bar">
+                                <div class="docs-progress-fill" id="teacherProgressFill"></div>
+                            </div>
+                            <p class="docs-progress-text" id="teacherProgressText">Завантаження...</p>
+                        </div>
+                        <button class="docs-upload-btn" onclick="uploadFileByTeacher()">Завантажити файл</button>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="docs-filters-bar">
+                    <div class="docs-search-wrap">
+                        <span class="docs-search-icon">&#128269;</span>
+                        <input type="text" id="searchDocuments" class="docs-search-input"
+                            placeholder="Пошук по iменi учня або файлу...">
+                    </div>
+                    <select id="filterStudent" class="docs-filter-select">
+                        <option value="">Всi учнi</option>
+                    </select>
+                </div>
+
+                <div id="documentsContainer" class="docs-list-container">
+                    <div class="loading">Завантаження файлiв...</div>
+                </div>
+            </div>
+            <div class="modal-footer docs-modal-footer">
+                <div class="docs-footer-info" id="docsFooterInfo"></div>
+                <button class="btn btn-secondary" onclick="closeViewDocumentsModal()">Закрити</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for viewing student responses -->
+    <div id="viewResponsesModal" class="modal">
+        <div class="modal-content modal-extra-large">
+            <div class="modal-header">
+                <h2 id="responsesModalTitle">📊 Відповіді учнів</h2>
+                <button class="modal-close" onclick="closeViewResponsesModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="responses-filters">
+                    <input type="text" id="searchResponsesModal" class="filter-input"
+                        placeholder="Пошук за ім'ям учня...">
+                    <button class="btn btn-sm btn-secondary" onclick="exportResponsesToExcel()">
+                        📥 Експортувати в Excel
+                    </button>
+                </div>
+
+                <div id="responsesModalContainer" class="responses-container">
+                    <div class="loading">Завантаження відповідей...</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeViewResponsesModal()">Закрити</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Preview Modal -->
+    <div id="filePreviewModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="previewFileName">Попередній перегляд</h2>
+                <button class="modal-close" onclick="closeFilePreview()">&times;</button>
+            </div>
+            <div class="modal-body" id="previewBody">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="downloadPreviewBtn">Завантажити</button>
+                <button class="btn btn-secondary" onclick="closeFilePreview()">Закрити</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden elements for JS compatibility -->
+    <select id="responseCompetitionSelector" style="display:none;">
+        <option value="">-- Оберіть конкурс --</option>
+    </select>
+    <div id="responsesContainer" style="display:none;"></div>
+    <input type="text" id="searchResponses" style="display:none;">
+
+    <!-- Add Field Type Modal -->
+    <div id="addFieldModal" class="modal">
+        <div class="modal-content modal-medium">
+            <div class="modal-header">
+                <h2>Додати поле</h2>
+                <button class="modal-close" onclick="closeAddFieldModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="field-type-grid">
+                    <div class="field-type-card" onclick="selectFieldType('text')">
+                        <div class="field-type-icon">Aa</div>
+                        <div class="field-type-name">Текст</div>
+                        <div class="field-type-desc">Однорядкове текстове поле</div>
+                    </div>
+                    <div class="field-type-card" onclick="selectFieldType('textarea')">
+                        <div class="field-type-icon">&#9776;</div>
+                        <div class="field-type-name">Багато тексту</div>
+                        <div class="field-type-desc">Багаторядкове текстове поле</div>
+                    </div>
+                    <div class="field-type-card" onclick="selectFieldType('number')">
+                        <div class="field-type-icon">123</div>
+                        <div class="field-type-name">Число</div>
+                        <div class="field-type-desc">Поле для введення чисел</div>
+                    </div>
+                    <div class="field-type-card" onclick="selectFieldType('email')">
+                        <div class="field-type-icon">@</div>
+                        <div class="field-type-name">Email</div>
+                        <div class="field-type-desc">Поле для електронної пошти</div>
+                    </div>
+                    <div class="field-type-card" onclick="selectFieldType('phone')">
+                        <div class="field-type-icon">&#128222;</div>
+                        <div class="field-type-name">Телефон</div>
+                        <div class="field-type-desc">Поле для номера телефону</div>
+                    </div>
+                    <div class="field-type-card" onclick="selectFieldType('date')">
+                        <div class="field-type-icon">&#128197;</div>
+                        <div class="field-type-name">Дата</div>
+                        <div class="field-type-desc">Вибір дати з календаря</div>
+                    </div>
+                    <div class="field-type-card" onclick="selectFieldType('select')">
+                        <div class="field-type-icon">&#9660;</div>
+                        <div class="field-type-name">Випадаючий список</div>
+                        <div class="field-type-desc">Вибір одного варіанту зі списку</div>
+                    </div>
+                    <div class="field-type-card" onclick="selectFieldType('radio')">
+                        <div class="field-type-icon">&#9673;</div>
+                        <div class="field-type-name">Перемикачі</div>
+                        <div class="field-type-desc">Вибір одного з кількох варіантів</div>
+                    </div>
+                    <div class="field-type-card" onclick="selectFieldType('checkbox')">
+                        <div class="field-type-icon">&#9745;</div>
+                        <div class="field-type-name">Прапорці</div>
+                        <div class="field-type-desc">Вибір кількох варіантів</div>
+                    </div>
+                    <div class="field-type-card" onclick="selectFieldType('file')">
+                        <div class="field-type-icon">&#128206;</div>
+                        <div class="field-type-name">Файл</div>
+                        <div class="field-type-desc">Завантаження одного файлу</div>
+                    </div>
+                    <div class="field-type-card" onclick="selectFieldType('multifile')">
+                        <div class="field-type-icon">&#128451;</div>
+                        <div class="field-type-name">Кілька файлів</div>
+                        <div class="field-type-desc">Завантаження кількох файлів</div>
+                    </div>
+                    <div class="field-type-card" onclick="selectFieldType('url')">
+                        <div class="field-type-icon">&#128279;</div>
+                        <div class="field-type-name">Посилання</div>
+                        <div class="field-type-desc">Поле для URL-адреси</div>
+                    </div>
+                    <div class="field-type-card" onclick="selectFieldType('boolean')">
+                        <div class="field-type-icon">&#10003;</div>
+                        <div class="field-type-name">Так/Ні</div>
+                        <div class="field-type-desc">Один прапорець (checkbox)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddFieldModal()">Скасувати</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/components.js"></script>
+    <script src="js/competitionsT.js"></script>
+</body>
+
+</html>

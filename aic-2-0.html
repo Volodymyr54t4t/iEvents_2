@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>AIC 2.0 - Adaptive Intelligence Core - iEvents</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/aic-2-0.css">
+    <link rel="stylesheet" href="css/page-spacing.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="icon" href="images/iEvents_logo.png" type="image/png">
+    <script src="js/config.js"></script>
+</head>
+
+<body>
+    <header id="header"></header>
+
+    <!-- Student Selection Modal -->
+    <div class="aic-mode-overlay" id="aicModeOverlay">
+        <div class="aic-mode-modal">
+            <div class="aic-mode-header">
+                <h2>Adaptive Intelligence Core 2.0</h2>
+                <p>Оберіть учня для аналізу інтелектуального профілю</p>
+            </div>
+            <div class="aic-search-box">
+                <input type="text" id="studentSearchInput" placeholder="Пошук учня за ім'ям або email..."
+                    autocomplete="off">
+            </div>
+            <div class="aic-students-list" id="aicStudentsList">
+                <div class="aic-loading">
+                    <div class="spinner"></div>
+                    <p>Завантаження учнів...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="aicPage" style="display: none;">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-content">
+                <div class="aic-badge">AIC 2.0</div>
+                <h1 id="pageTitle">Adaptive Intelligence Core</h1>
+                <p class="subtitle" id="pageSubtitle">ML-аналітика та прогнозування успіху учня</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn-change-student" onclick="showStudentSelector()">Обрати іншого учня</button>
+                <button class="btn-back" onclick="window.location.href='statistics.html'">&#8592; Статистика</button>
+            </div>
+        </div>
+
+        <!-- Student Profile Banner -->
+        <section class="student-banner" id="studentBanner">
+            <div class="student-banner-avatar" id="bannerAvatar">
+                <span class="avatar-initials" id="bannerInitials">?</span>
+            </div>
+            <div class="student-banner-info">
+                <h2 id="bannerName">Завантаження...</h2>
+                <div class="student-banner-meta">
+                    <span class="meta-tag" id="bannerGrade">-</span>
+                    <span class="meta-tag" id="bannerSchool">-</span>
+                    <span class="meta-tag" id="bannerEmail">-</span>
+                </div>
+            </div>
+            <div class="student-banner-stats">
+                <div class="banner-stat">
+                    <div class="banner-stat-value" id="bannerTotalComps">0</div>
+                    <div class="banner-stat-label">Конкурсів</div>
+                </div>
+                <div class="banner-stat">
+                    <div class="banner-stat-value" id="bannerAvgScore">-</div>
+                    <div class="banner-stat-label">Середній бал</div>
+                </div>
+                <div class="banner-stat">
+                    <div class="banner-stat-value" id="bannerBestPlace">-</div>
+                    <div class="banner-stat-label">Найкраще місце</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ML Prediction Section -->
+        <section class="aic-section">
+            <div class="section-header">
+                <div class="section-icon">&#129302;</div>
+                <div>
+                    <h2>ML-прогнозування успіху</h2>
+                    <p>Аналіз історії конкурсів та прогноз результатів</p>
+                </div>
+            </div>
+
+            <div class="ml-grid">
+                <!-- Prize Probability -->
+                <div class="ml-card">
+                    <h3>Імовірність призового місця</h3>
+                    <div class="probability-circle" id="prizeCircleContainer">
+                        <canvas id="prizeCircle" width="180" height="180"></canvas>
+                        <div class="probability-value" id="prizePercent">0%</div>
+                    </div>
+                    <p class="ml-card-note" id="prizeNote">Недостатньо даних для аналізу</p>
+                </div>
+
+                <!-- Competition Level Recommendation -->
+                <div class="ml-card">
+                    <h3>Рекомендований рівень конкурсу</h3>
+                    <div class="level-recommendation" id="levelRecommendation">
+                        <div class="level-bar">
+                            <div class="level-item" data-level="school">
+                                <div class="level-dot"></div>
+                                <span>Шкільний</span>
+                            </div>
+                            <div class="level-item" data-level="city">
+                                <div class="level-dot"></div>
+                                <span>Міський</span>
+                            </div>
+                            <div class="level-item" data-level="region">
+                                <div class="level-dot"></div>
+                                <span>Обласний</span>
+                            </div>
+                            <div class="level-item" data-level="national">
+                                <div class="level-dot"></div>
+                                <span>Всеукраїнський</span>
+                            </div>
+                            <div class="level-item" data-level="international">
+                                <div class="level-dot"></div>
+                                <span>Міжнародний</span>
+                            </div>
+                            <div class="level-progress" id="levelProgress"></div>
+                        </div>
+                    </div>
+                    <p class="ml-card-note" id="levelNote">Визначення оптимального рівня...</p>
+                </div>
+
+                <!-- Score Trend Prediction -->
+                <div class="ml-card ml-card-wide">
+                    <h3>Прогноз динаміки результатів</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Competency Radar Section -->
+        <section class="aic-section">
+            <div class="section-header">
+                <div class="section-icon">&#127919;</div>
+                <div>
+                    <h2>Профіль інтелектуального розвитку</h2>
+                    <p>Competency Radar та STEM-індекс</p>
+                </div>
+            </div>
+
+            <div class="profile-grid">
+                <!-- Competency Radar -->
+                <div class="profile-card">
+                    <h3>Competency Radar</h3>
+                    <div class="chart-wrapper radar-wrapper">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- STEM Index & Stability -->
+                <div class="profile-card">
+                    <h3>Ключові індекси</h3>
+                    <div class="indices-grid">
+                        <!-- STEM Index -->
+                        <div class="index-card stem-index">
+                            <div class="index-header">
+                                <span class="index-icon">&#129514;</span>
+                                <span class="index-label">STEM-індекс</span>
+                            </div>
+                            <div class="index-value-container">
+                                <div class="index-bar-track">
+                                    <div class="index-bar-fill stem-fill" id="stemBar" style="width: 0%"></div>
+                                </div>
+                                <span class="index-value" id="stemValue">0</span>
+                            </div>
+                            <p class="index-note" id="stemNote">Рівень STEM-компетентності</p>
+                        </div>
+
+                        <!-- Stability Index -->
+                        <div class="index-card stability-index">
+                            <div class="index-header">
+                                <span class="index-icon">&#9878;&#65039;</span>
+                                <span class="index-label">Індекс стабільності</span>
+                            </div>
+                            <div class="index-value-container">
+                                <div class="index-bar-track">
+                                    <div class="index-bar-fill stability-fill" id="stabilityBar" style="width: 0%">
+                                    </div>
+                                </div>
+                                <span class="index-value" id="stabilityValue">0</span>
+                            </div>
+                            <p class="index-note" id="stabilityNote">Стабільність результатів</p>
+                        </div>
+
+                        <!-- Improvement Rate -->
+                        <div class="index-card improvement-index">
+                            <div class="index-header">
+                                <span class="index-icon">&#128200;</span>
+                                <span class="index-label">Темп розвитку</span>
+                            </div>
+                            <div class="index-value-container">
+                                <div class="index-bar-track">
+                                    <div class="index-bar-fill improvement-fill" id="improvementBar" style="width: 0%">
+                                    </div>
+                                </div>
+                                <span class="index-value" id="improvementValue">0</span>
+                            </div>
+                            <p class="index-note" id="improvementNote">Динаміка покращення</p>
+                        </div>
+
+                        <!-- Engagement Score -->
+                        <div class="index-card engagement-index">
+                            <div class="index-header">
+                                <span class="index-icon">&#128170;</span>
+                                <span class="index-label">Залученість</span>
+                            </div>
+                            <div class="index-value-container">
+                                <div class="index-bar-track">
+                                    <div class="index-bar-fill engagement-fill" id="engagementBar" style="width: 0%">
+                                    </div>
+                                </div>
+                                <span class="index-value" id="engagementValue">0</span>
+                            </div>
+                            <p class="index-note" id="engagementNote">Рівень активної участі</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Competition History Analysis -->
+        <section class="aic-section">
+            <div class="section-header">
+                <div class="section-icon">&#128202;</div>
+                <div>
+                    <h2>Аналіз історії конкурсів</h2>
+                    <p>Детальний розбір участі та досягнень</p>
+                </div>
+            </div>
+
+            <div class="history-grid">
+                <!-- Achievement Distribution -->
+                <div class="history-card">
+                    <h3>Розподіл досягнень</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="achievementChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Score Distribution -->
+                <div class="history-card">
+                    <h3>Розподіл балів</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="scoreDistChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Competition Details Table -->
+            <div class="history-table-wrapper">
+                <h3>Детальна історія участі</h3>
+                <table class="history-table" id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>Конкурс</th>
+                            <th>Місце</th>
+                            <th>Бали</th>
+                            <th>Досягнення</th>
+                            <th>Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr>
+                            <td colspan="5" class="loading">Завантаження...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 1. Achievement Complexity Score -->
+        <section class="aic-section">
+            <div class="section-header">
+                <div class="section-icon">&#129351;</div>
+                <div>
+                    <h2>Achievement Complexity Score</h2>
+                    <p>Індекс складності досягнень з урахуванням рівня конкурсу</p>
+                </div>
+            </div>
+
+            <div class="complexity-grid">
+                <div class="complexity-card">
+                    <h3>Complexity Coefficient (CC)</h3>
+                    <div class="cc-formula">
+                        <code>CC = Level x Participants x AvgScore</code>
+                    </div>
+                    <div class="cc-table-wrap">
+                        <table class="cc-table" id="ccTable">
+                            <thead>
+                                <tr>
+                                    <th>Конкурс</th>
+                                    <th>Бал</th>
+                                    <th>CC</th>
+                                    <th>Adjusted Score</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ccTableBody">
+                                <tr>
+                                    <td colspan="4" class="loading">Обчислення...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="complexity-card">
+                    <h3>Порівняння: Raw vs Adjusted</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="complexityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Probability Breakdown (Explainable AI) -->
+        <section class="aic-section">
+            <div class="section-header">
+                <div class="section-icon">&#128269;</div>
+                <div>
+                    <h2>Explainable AI (XAI)</h2>
+                    <p>Прозорий розклад ML-прогнозу з факторами впливу</p>
+                </div>
+            </div>
+
+            <div class="xai-grid">
+                <div class="xai-card xai-breakdown">
+                    <h3>Фактори прогнозу</h3>
+                    <div class="xai-factors" id="xaiFactors">
+                        <div class="xai-factor">
+                            <div class="xai-factor-header">
+                                <span class="xai-factor-name">Попередні результати</span>
+                                <span class="xai-factor-weight">30%</span>
+                            </div>
+                            <div class="xai-factor-bar-track">
+                                <div class="xai-factor-bar" id="xaiFactor1" style="width: 0%" data-color="#78643a">
+                                </div>
+                            </div>
+                            <span class="xai-factor-value" id="xaiFactorVal1">0</span>
+                        </div>
+                        <div class="xai-factor">
+                            <div class="xai-factor-header">
+                                <span class="xai-factor-name">Стабільність</span>
+                                <span class="xai-factor-weight">25%</span>
+                            </div>
+                            <div class="xai-factor-bar-track">
+                                <div class="xai-factor-bar" id="xaiFactor2" style="width: 0%" data-color="#4CAF50">
+                                </div>
+                            </div>
+                            <span class="xai-factor-value" id="xaiFactorVal2">0</span>
+                        </div>
+                        <div class="xai-factor">
+                            <div class="xai-factor-header">
+                                <span class="xai-factor-name">Рівень активності</span>
+                                <span class="xai-factor-weight">20%</span>
+                            </div>
+                            <div class="xai-factor-bar-track">
+                                <div class="xai-factor-bar" id="xaiFactor3" style="width: 0%" data-color="#2196F3">
+                                </div>
+                            </div>
+                            <span class="xai-factor-value" id="xaiFactorVal3">0</span>
+                        </div>
+                        <div class="xai-factor">
+                            <div class="xai-factor-header">
+                                <span class="xai-factor-name">Складність конкурсів</span>
+                                <span class="xai-factor-weight">15%</span>
+                            </div>
+                            <div class="xai-factor-bar-track">
+                                <div class="xai-factor-bar" id="xaiFactor4" style="width: 0%" data-color="#FF9800">
+                                </div>
+                            </div>
+                            <span class="xai-factor-value" id="xaiFactorVal4">0</span>
+                        </div>
+                        <div class="xai-factor">
+                            <div class="xai-factor-header">
+                                <span class="xai-factor-name">Темп зростання</span>
+                                <span class="xai-factor-weight">10%</span>
+                            </div>
+                            <div class="xai-factor-bar-track">
+                                <div class="xai-factor-bar" id="xaiFactor5" style="width: 0%" data-color="#9C27B0">
+                                </div>
+                            </div>
+                            <span class="xai-factor-value" id="xaiFactorVal5">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="xai-card xai-summary">
+                    <h3>Підсумок прогнозу</h3>
+                    <div class="xai-total">
+                        <div class="xai-total-circle">
+                            <canvas id="xaiTotalCircle" width="160" height="160"></canvas>
+                            <div class="xai-total-value" id="xaiTotalValue">0%</div>
+                        </div>
+                        <p class="xai-total-label">Зважена імовірність</p>
+                    </div>
+                    <div class="xai-confidence" id="xaiConfidence">
+                        <div class="xai-conf-row">
+                            <span>Рівень впевненості</span>
+                            <span class="xai-conf-badge" id="xaiConfBadge">-</span>
+                        </div>
+                        <div class="xai-conf-row">
+                            <span>Обсяг вибірки</span>
+                            <span id="xaiSampleSize">0 результатів</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Risk Index -->
+        <section class="aic-section">
+            <div class="section-header">
+                <div class="section-icon">&#9888;&#65039;</div>
+                <div>
+                    <h2>Risk of Decline</h2>
+                    <p>Індекс ризику зниження результативності</p>
+                </div>
+            </div>
+
+            <div class="risk-grid">
+                <div class="risk-card risk-gauge-card">
+                    <h3>Risk Index</h3>
+                    <div class="risk-gauge" id="riskGauge">
+                        <canvas id="riskGaugeCanvas" width="220" height="140"></canvas>
+                        <div class="risk-gauge-value" id="riskGaugeValue">0</div>
+                    </div>
+                    <div class="risk-level-label" id="riskLevelLabel">Обчислення...</div>
+                    <div class="risk-formula">
+                        <code>Risk = 100 - (Stability + Trend + Activity) / 3</code>
+                    </div>
+                </div>
+                <div class="risk-card">
+                    <h3>Компоненти ризику</h3>
+                    <div class="risk-components" id="riskComponents">
+                        <div class="risk-comp">
+                            <span class="risk-comp-name">Стабільність</span>
+                            <div class="risk-comp-bar-track">
+                                <div class="risk-comp-bar" id="riskStability" style="width:0%"></div>
+                            </div>
+                            <span class="risk-comp-val" id="riskStabilityVal">0</span>
+                        </div>
+                        <div class="risk-comp">
+                            <span class="risk-comp-name">Тренд</span>
+                            <div class="risk-comp-bar-track">
+                                <div class="risk-comp-bar" id="riskTrend" style="width:0%"></div>
+                            </div>
+                            <span class="risk-comp-val" id="riskTrendVal">0</span>
+                        </div>
+                        <div class="risk-comp">
+                            <span class="risk-comp-name">Активність</span>
+                            <div class="risk-comp-bar-track">
+                                <div class="risk-comp-bar" id="riskActivity" style="width:0%"></div>
+                            </div>
+                            <span class="risk-comp-val" id="riskActivityVal">0</span>
+                        </div>
+                    </div>
+                    <div class="risk-legend">
+                        <span class="risk-legend-item risk-green">0-40 Безпечно</span>
+                        <span class="risk-legend-item risk-yellow">40-70 Увага</span>
+                        <span class="risk-legend-item risk-red">70+ Небезпека</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Learning Trajectory Model -->
+        <section class="aic-section">
+            <div class="section-header">
+                <div class="section-icon">&#128200;</div>
+                <div>
+                    <h2>Learning Trajectory Model</h2>
+                    <p>Прогноз розвитку на 1 рік: 3 сценарії</p>
+                </div>
+            </div>
+
+            <div class="trajectory-content">
+                <div class="trajectory-chart-wrap">
+                    <div class="chart-wrapper">
+                        <canvas id="trajectoryChart"></canvas>
+                    </div>
+                </div>
+                <div class="trajectory-scenarios">
+                    <div class="scenario-card scenario-conservative">
+                        <div class="scenario-header">
+                            <span class="scenario-dot conservative-dot"></span>
+                            <h4>Conservative</h4>
+                        </div>
+                        <p class="scenario-desc">Якщо активність знижується</p>
+                        <div class="scenario-prediction" id="scenarioConservative">
+                            <span class="scenario-score">-</span>
+                            <span class="scenario-label">Прогноз балу</span>
+                        </div>
+                    </div>
+                    <div class="scenario-card scenario-realistic">
+                        <div class="scenario-header">
+                            <span class="scenario-dot realistic-dot"></span>
+                            <h4>Realistic</h4>
+                        </div>
+                        <p class="scenario-desc">Якщо участь зберігається</p>
+                        <div class="scenario-prediction" id="scenarioRealistic">
+                            <span class="scenario-score">-</span>
+                            <span class="scenario-label">Прогноз балу</span>
+                        </div>
+                    </div>
+                    <div class="scenario-card scenario-ambitious">
+                        <div class="scenario-header">
+                            <span class="scenario-dot ambitious-dot"></span>
+                            <h4>Ambitious</h4>
+                        </div>
+                        <p class="scenario-desc">Якщо переходить на вищий рівень</p>
+                        <div class="scenario-prediction" id="scenarioAmbitious">
+                            <span class="scenario-score">-</span>
+                            <span class="scenario-label">Прогноз балу</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Talent Detection Module -->
+        <section class="aic-section">
+            <div class="section-header">
+                <div class="section-icon">&#128142;</div>
+                <div>
+                    <h2>Talent Detection Module</h2>
+                    <p>Автоматичне визначення типу таланту</p>
+                </div>
+            </div>
+
+            <div class="talent-content">
+                <div class="talent-badge-main" id="talentBadgeMain">
+                    <div class="talent-badge-icon" id="talentBadgeIcon">?</div>
+                    <div class="talent-badge-info">
+                        <div class="talent-type-label">Talent Type</div>
+                        <div class="talent-type-name" id="talentTypeName">Аналіз...</div>
+                        <div class="talent-type-desc" id="talentTypeDesc">Визначення типу таланту на основі даних</div>
+                    </div>
+                </div>
+                <div class="talent-grid" id="talentGrid">
+                    <div class="talent-card" data-talent="stem">
+                        <div class="talent-card-icon">&#129514;</div>
+                        <div class="talent-card-name">STEM-талант</div>
+                        <div class="talent-card-bar-track">
+                            <div class="talent-card-bar" id="talentSTEM"></div>
+                        </div>
+                        <div class="talent-card-score" id="talentSTEMVal">0%</div>
+                    </div>
+                    <div class="talent-card" data-talent="humanitarian">
+                        <div class="talent-card-icon">&#128214;</div>
+                        <div class="talent-card-name">Гуманітарний</div>
+                        <div class="talent-card-bar-track">
+                            <div class="talent-card-bar" id="talentHuman"></div>
+                        </div>
+                        <div class="talent-card-score" id="talentHumanVal">0%</div>
+                    </div>
+                    <div class="talent-card" data-talent="leader">
+                        <div class="talent-card-icon">&#127941;</div>
+                        <div class="talent-card-name">Лідер активності</div>
+                        <div class="talent-card-bar-track">
+                            <div class="talent-card-bar" id="talentLeader"></div>
+                        </div>
+                        <div class="talent-card-score" id="talentLeaderVal">0%</div>
+                    </div>
+                    <div class="talent-card" data-talent="strategist">
+                        <div class="talent-card-icon">&#9878;&#65039;</div>
+                        <div class="talent-card-name">Стратег стабільності</div>
+                        <div class="talent-card-bar-track">
+                            <div class="talent-card-bar" id="talentStrategist"></div>
+                        </div>
+                        <div class="talent-card-score" id="talentStrategistVal">0%</div>
+                    </div>
+                    <div class="talent-card" data-talent="progressor">
+                        <div class="talent-card-icon">&#128640;</div>
+                        <div class="talent-card-name">Швидкий прогресор</div>
+                        <div class="talent-card-bar-track">
+                            <div class="talent-card-bar" id="talentProgressor"></div>
+                        </div>
+                        <div class="talent-card-score" id="talentProgressorVal">0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Comparative Position -->
+        <section class="aic-section">
+            <div class="section-header">
+                <div class="section-icon">&#128176;</div>
+                <div>
+                    <h2>Comparative Position</h2>
+                    <p>Позиція серед однолітків: перцентилі</p>
+                </div>
+            </div>
+
+            <div class="percentile-grid">
+                <div class="percentile-card">
+                    <div class="percentile-circle">
+                        <canvas id="percentileClass" width="130" height="130"></canvas>
+                        <div class="percentile-value" id="percentileClassVal">-</div>
+                    </div>
+                    <div class="percentile-label">Серед класу</div>
+                    <div class="percentile-desc" id="percentileClassDesc">-</div>
+                </div>
+                <div class="percentile-card">
+                    <div class="percentile-circle">
+                        <canvas id="percentileSchool" width="130" height="130"></canvas>
+                        <div class="percentile-value" id="percentileSchoolVal">-</div>
+                    </div>
+                    <div class="percentile-label">Серед школи</div>
+                    <div class="percentile-desc" id="percentileSchoolDesc">-</div>
+                </div>
+                <div class="percentile-card">
+                    <div class="percentile-circle">
+                        <canvas id="percentileRegion" width="130" height="130"></canvas>
+                        <div class="percentile-value" id="percentileRegionVal">-</div>
+                    </div>
+                    <div class="percentile-label">Серед області</div>
+                    <div class="percentile-desc" id="percentileRegionDesc">-</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Achievement Momentum Index -->
+        <section class="aic-section">
+            <div class="section-header">
+                <div class="section-icon">&#128293;</div>
+                <div>
+                    <h2>Achievement Momentum Index (AMI)</h2>
+                    <p>Інерція досягнень: розгін, плато чи спад</p>
+                </div>
+            </div>
+
+            <div class="ami-grid">
+                <div class="ami-card ami-main">
+                    <div class="ami-value-wrap">
+                        <div class="ami-big-value" id="amiValue">0</div>
+                        <div class="ami-big-label">AMI Score</div>
+                    </div>
+                    <div class="ami-status" id="amiStatus">
+                        <span class="ami-status-icon" id="amiStatusIcon">&#8212;</span>
+                        <span class="ami-status-text" id="amiStatusText">Обчислення...</span>
+                    </div>
+                    <div class="ami-formula">
+                        <code>AMI = (Trend x Activity) / Stability</code>
+                    </div>
+                </div>
+                <div class="ami-card">
+                    <h3>AMI Trend</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="amiTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Recommendations -->
+        <section class="aic-section recommendations-section">
+            <div class="section-header">
+                <div class="section-icon">&#128161;</div>
+                <div>
+                    <h2>AI-рекомендації</h2>
+                    <p>Персоналізовані поради для розвитку</p>
+                </div>
+            </div>
+
+            <div class="recommendations-grid" id="recommendationsGrid">
+                <div class="loading">Генерація рекомендацій...</div>
+            </div>
+        </section>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="js/components.js"></script>
+    <script src="js/aic-2-0.js"></script>
+</body>
+
+</html>

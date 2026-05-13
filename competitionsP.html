@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мої конкурси - iEvents</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/competitionsP.css">
+    <link rel="stylesheet" href="css/page-spacing.css">
+    <link rel="icon" href="images/iEvents_logo.png" type="image/png">
+    <script src="js/config.js"></script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main class="main-container">
+        <!-- Updated header section with modern design -->
+        <div class="page-hero">
+            <div class="hero-content-wrapper">
+                <h1 class="page-title">Мої конкурси</h1>
+                <p class="page-subtitle">Перегляньте конкурси, в яких ви берете участь та відстежуйте свої результати
+                </p>
+            </div>
+        </div>
+
+        <!-- Активні конкурси -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2 class="section-title">🔥 Активні конкурси</h2>
+                <p class="section-subtitle">Конкурси, в яких ви зараз можете брати участь</p>
+            </div>
+            <div id="activeCompetitions" class="competitions-list">
+                <div class="loading">Завантаження...</div>
+            </div>
+        </div>
+
+        <!-- Майбутні конкурси -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2 class="section-title">📅 Майбутні конкурси</h2>
+                <p class="section-subtitle">Конкурси, які скоро стартуватимуть</p>
+            </div>
+            <div id="upcomingCompetitions" class="competitions-list">
+                <div class="loading">Завантаження...</div>
+            </div>
+        </div>
+
+        <!-- Завершені конкурси -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2 class="section-title">✅ Завершені конкурси</h2>
+                <p class="section-subtitle">Конкурси, які вже закінчилися</p>
+            </div>
+            <div id="inactiveCompetitions" class="competitions-list">
+                <div class="loading">Завантаження...</div>
+            </div>
+        </div>
+
+        <!-- Мої результати -->
+        <div class="section-card results-section">
+            <div class="section-header">
+                <h2 class="section-title">🏆 Мої результати</h2>
+                <p class="section-subtitle">Ваші досягнення та нагороди</p>
+            </div>
+            <div id="myResults" class="results-grid">
+                <div class="loading">Завантаження результатів...</div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <!-- Модальне вікно для заповнення форми конкурсу -->
+    <div id="competitionFormModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="formModalTitle">Форма реєстрації на конкурс</h2>
+                <button class="modal-close" onclick="closeCompetitionForm()">&times;</button>
+            </div>
+            <div class="modal-body" id="formModalBody">
+                <div class="loading">Завантаження форми...</div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCompetitionForm()">Закрити</button>
+                <button class="btn btn-primary" onclick="submitCompetitionForm()" id="submitFormBtn">
+                    Надіслати форму
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальне вікно для завантаження файлів -->
+    <div id="uploadFileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Завантажити файл</h2>
+                <button class="modal-close" onclick="closeUploadModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="uploadFileForm">
+                    <input type="hidden" id="uploadCompetitionId">
+
+                    <div class="form-group">
+                        <label for="fileInput">Оберіть файл *</label>
+                        <input type="file" id="fileInput" name="file" required>
+                        <small class="file-hint">Максимальний розмір: 50 МБ. Підтримуються всі типи файлів.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fileDescription">Опис файлу (необов'язково)</label>
+                        <textarea id="fileDescription" name="description" rows="3"
+                            placeholder="Додайте опис або коментар до файлу..."></textarea>
+                    </div>
+
+                    <div id="uploadProgress" class="upload-progress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p id="progressText">Завантаження...</p>
+                    </div>
+                </form>
+
+                <div id="myDocuments" class="my-documents">
+                    <h3>Мої завантажені файли</h3>
+                    <div id="myDocumentsList" class="documents-list">
+                        <div class="loading">Завантаження...</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeUploadModal()">Закрити</button>
+                <button class="btn btn-primary" onclick="uploadFile()">Завантажити файл</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- File preview modal for students -->
+    <div id="filePreviewModal" class="file-preview-modal">
+        <div class="file-preview-content">
+            <div class="file-preview-header">
+                <h2 id="previewFileName">Перегляд файлу</h2>
+                <button class="modal-close" onclick="closeFilePreview()">&times;</button>
+            </div>
+            <div class="file-preview-body" id="previewBody">
+                <!-- File preview will be inserted here -->
+            </div>
+            <div class="file-preview-footer">
+                <button class="btn btn-secondary" onclick="closeFilePreview()">Закрити</button>
+                <button class="btn btn-primary" id="downloadPreviewBtn">⬇️ Завантажити</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальне вікно для деталей конкурсу -->
+    <div id="competitionDetailsModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="detailsModalTitle">Деталі конкурсу</h2>
+                <button class="modal-close" onclick="closeCompetitionDetails()">&times;</button>
+            </div>
+            <div class="modal-body" id="detailsModalBody">
+                <div class="loading">Завантаження...</div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCompetitionDetails()">Закрити</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/components.js"></script>
+    <script src="js/competitionsP.js"></script>
+</body>
+
+</html>
