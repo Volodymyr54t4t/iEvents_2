@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Оцінювання журі | iEvents</title>
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/jury.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="header-placeholder"></div>
+
+    <main class="jury-main">
+      <div class="jury-container">
+        <!-- Вибір конкурсу -->
+        <section class="jury-section competition-select-section">
+          <h1 class="jury-title">
+            <i class="fas fa-gavel"></i>
+            Оцінювання журі
+          </h1>
+          <p class="jury-subtitle">Оберіть конкурс для оцінювання робіт учасників</p>
+          
+          <div class="competition-selector">
+            <label for="competition-select">Конкурс:</label>
+            <select id="competition-select" class="form-select">
+              <option value="">Завантаження...</option>
+            </select>
+          </div>
+          
+          <div id="jury-status" class="jury-status hidden">
+            <i class="fas fa-info-circle"></i>
+            <span id="jury-status-text"></span>
+          </div>
+        </section>
+
+        <!-- Управління критеріями (для методистів/організаторів) -->
+        <section id="criteria-management" class="jury-section hidden">
+          <div class="section-header">
+            <h2><i class="fas fa-list-check"></i> Критерії оцінювання</h2>
+            <button id="toggle-criteria-form" class="btn btn-secondary btn-sm">
+              <i class="fas fa-edit"></i> Редагувати критерії
+            </button>
+          </div>
+          
+          <div id="criteria-form-container" class="hidden">
+            <form id="criteria-form">
+              <div id="criteria-list" class="criteria-list"></div>
+              <button type="button" id="add-criteria-btn" class="btn btn-outline">
+                <i class="fas fa-plus"></i> Додати критерій
+              </button>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-save"></i> Зберегти критерії
+                </button>
+                <button type="button" id="cancel-criteria-btn" class="btn btn-secondary">
+                  Скасувати
+                </button>
+              </div>
+            </form>
+          </div>
+          
+          <div id="criteria-display" class="criteria-display">
+            <p class="no-criteria-message">Критерії ще не налаштовані</p>
+          </div>
+        </section>
+
+        <!-- Список учасників для оцінювання (сліпе оцінювання) -->
+        <section id="participants-section" class="jury-section hidden">
+          <div class="section-header">
+            <h2><i class="fas fa-users"></i> Роботи для оцінювання</h2>
+            <div class="progress-info">
+              <span id="scored-count">0</span> / <span id="total-count">0</span> оцінено
+            </div>
+          </div>
+          
+          <div class="blind-notice">
+            <i class="fas fa-eye-slash"></i>
+            <span>Сліпе оцінювання: імена учасників приховані для забезпечення неупередженості</span>
+          </div>
+          
+          <div id="participants-list" class="participants-list">
+            <p class="loading-message">Завантаження учасників...</p>
+          </div>
+        </section>
+
+        <!-- Форма оцінювання -->
+        <section id="scoring-section" class="jury-section hidden">
+          <div class="section-header">
+            <h2>
+              <i class="fas fa-star-half-alt"></i>
+              Оцінювання: <span id="current-work-title">Робота</span>
+            </h2>
+            <button id="back-to-list" class="btn btn-secondary btn-sm">
+              <i class="fas fa-arrow-left"></i> До списку
+            </button>
+          </div>
+          
+          <div id="work-details" class="work-details"></div>
+          
+          <form id="scoring-form">
+            <div id="scoring-criteria" class="scoring-criteria"></div>
+            
+            <div class="form-group">
+              <label for="jury-comment">Коментар (необов'язково):</label>
+              <textarea id="jury-comment" class="form-textarea" rows="3" 
+                        placeholder="Додатковий коментар до оцінки..."></textarea>
+            </div>
+            
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <i class="fas fa-check"></i> Зберегти оцінки
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Результати -->
+        <section id="results-section" class="jury-section hidden">
+          <div class="section-header">
+            <h2><i class="fas fa-trophy"></i> Результати оцінювання</h2>
+            <button id="toggle-results" class="btn btn-secondary btn-sm">
+              <i class="fas fa-chart-bar"></i> Показати результати
+            </button>
+          </div>
+          
+          <div id="results-container" class="results-container hidden">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>Місце</th>
+                  <th>Учасник</th>
+                  <th>Середній бал</th>
+                  <th>К-сть суддів</th>
+                </tr>
+              </thead>
+              <tbody id="results-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <!-- Toast повідомлення -->
+    <div id="toast" class="toast hidden">
+      <span id="toast-message"></span>
+    </div>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/jury.js"></script>
+  </body>
+</html>

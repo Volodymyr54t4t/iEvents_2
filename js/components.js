@@ -93,6 +93,9 @@ function renderHeader() {
   const resultsHref =
     userRole === "вчитель" || userRole === "методист" ? "results.html" : null;
 
+  const juryHref =
+    userRole === "вчитель" || userRole === "методист" ? "jury.html" : null;
+
   const profileHref =
     userRole === "вчитель" || userRole === "методист"
       ? "profilesT.html"
@@ -129,6 +132,8 @@ function renderHeader() {
   let mainItems = `<a href="${competitionsHref}" class="dropdown-item">Конкурси</a>`;
   if (rehearsalHref)
     mainItems += `<a href="${rehearsalHref}" class="dropdown-item">Репетиції</a>`;
+  if (juryHref)
+    mainItems += `<a href="${juryHref}" class="dropdown-item">Журі</a>`;
   mainItems += `<a href="calendar.html" class="dropdown-item">Календар</a>`;
 
   // AI та розвиток
@@ -170,6 +175,8 @@ function renderHeader() {
   let sidebarMainItems = `<a href="${competitionsHref}" class="sidebar-link">Конкурси</a>`;
   if (rehearsalHref)
     sidebarMainItems += `<a href="${rehearsalHref}" class="sidebar-link">Репетиції</a>`;
+  if (juryHref)
+    sidebarMainItems += `<a href="${juryHref}" class="sidebar-link">Журі</a>`;
   sidebarMainItems += `<a href="calendar.html" class="sidebar-link">Календар</a>`;
 
   const sidebarAiItems = `
